@@ -1,0 +1,20 @@
+{
+  "name": "@atonimos/ace-community",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "repository": "github:atonimos/ace-community",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "start": "node stdio.js",
+    "doctor": "node onboard.js doctor",
+    "setup": "node onboard.js setup",
+    "assess": "node runner-cli.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "zod": "4.6.7"
+  }
+}

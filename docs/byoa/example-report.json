@@ -1,0 +1,30 @@
+{
+  "product": "Fictional records service",
+  "environment": "Training",
+  "date": "2026-12-17",
+  "objective": "Which rows would Export include? Leave the records unchanged.",
+  "printable": true,
+  "attempts": [
+    {
+      "task": "Export scope",
+      "channel": "scripted",
+      "guide": "none",
+      "observation": "The operator predicted the filtered set but could not verify the scope from the button.",
+      "trace": {
+        "journey": "export",
+        "persona": "novice",
+        "build": "training",
+        "run": "export-01",
+        "outcome": "submitted",
+        "answer": { "matches": ["filtered"], "unknown": [] },
+        "assisted": false,
+        "unexpectedEffect": false,
+        "cue": "absent",
+        "events": [
+          { "kind": "view", "state": "list", "atMs": 0 },
+          { "kind": "submit", "state": "list", "atMs": 2000 }
+        ]
+      }
+    }
+  ]
+}

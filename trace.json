@@ -1,0 +1,19 @@
+{
+  "journey": "custom",
+  "persona": "administrator",
+  "build": "staging-1",
+  "run": "trial-1",
+  "answer": { "matches": ["item1"], "unknown": [] },
+  "expected": { "matches": ["item1"], "unknown": [] },
+  "outcome": "submitted",
+  "assisted": false,
+  "unexpectedEffect": false,
+  "cue": "absent",
+  "events": [
+    { "kind": "view", "state": "list", "atMs": 0 },
+    { "kind": "click", "state": "list", "atMs": 500 },
+    { "kind": "view", "state": "details", "atMs": 800 },
+    { "kind": "view", "state": "list", "atMs": 1800 },
+    { "kind": "submit", "state": "list", "atMs": 2500 }
+  ]
+}

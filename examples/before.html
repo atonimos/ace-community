@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Orchard Fleet</title>
+<style>
+*{box-sizing:border-box} body{margin:0;background:#f3f6f6;color:#132d32;font:17px Arial,sans-serif}
+header{background:#122d31;color:white;padding:21px 50px;display:flex;justify-content:space-between}
+main{margin:38px auto;max-width:930px}small{font-size:13px;letter-spacing:2px;color:#146552}h1{font-size:36px;margin:12px 0 25px}
+section{background:white;border:1px solid #cfdcdb;border-radius:12px;overflow:hidden}
+aside,article,footer{padding:16px 22px;display:flex;align-items:center;justify-content:space-between}
+aside{height:83px}article{border-top:1px solid #dae3e2;display:grid;grid-template-columns:44px 280px 240px 1fr}
+article.active{background:#e2f5ee}button{font:inherit;padding:12px 17px;border:none;border-radius:7px;color:white;background:#066859;cursor:pointer}
+footer{color:#546964;font-size:16px;border-top:1px solid #dae3e2}b,a{color:#05664c}a{text-decoration:none}
+</style><header><strong>ORCHARD &nbsp; / &nbsp; FLEET</strong><span>Fictional workspace &nbsp; · &nbsp; Morgan Lee</span></header>
+<main id="root"></main>
+<script>
+const filtered = ["Orchid","Willow","Maple","Ginkgo","Cedar","Birch","Oak","Elm","Pine","Ash","Yew","Poplar"].map((name,i)=>name+" "+String(i+1).padStart(2,"0"));
+function render(){
+const page = Number(location.hash.slice(1))||0;
+if(!page){root.innerHTML='<small>WORKSPACE</small><h1>Overview</h1><section><aside><strong>Device inventory</strong><span>10,000 devices</span><a href="#1">Open inventory →</a></aside><footer>Saved workspace · December 2026</footer></section>';return;}
+const first=(page-1)*5;
+root.innerHTML='<small><a href="#">OVERVIEW</a> &nbsp; / &nbsp; DEVICES</small><h1>Managed devices</h1><section><aside><span>12 filtered &nbsp; · &nbsp; 2 selected &nbsp; · &nbsp; 10,000 total</span><button id="exporter">Export</button></aside>'+
+filtered.slice(first,first+5).map((s,i)=>'<article class="'+(first+i<2?'active':'')+'"><span>'+(first+i<2?'☑':'☐')+'</span><strong>'+s+'</strong><span>iPhone</span><b>Managed</b></article>').join('')+
+'<footer><span>'+(first+1)+'–'+Math.min(12,first+5)+' of 12</span><span>'+(page>1?'<a href="#'+(page-1)+'">Previous</a> &nbsp; ':'')+'Page '+page+' of 3'+(page<3?' &nbsp; <a href="#'+(page+1)+'">Next</a>':'')+'</span></footer></section>';
+document.getElementById("exporter").onclick=()=>{const a=document.createElement("a");a.download="devices.csv";a.href="data:text/csv,"+encodeURIComponent(filtered.join("\n"));a.click()};
+}
+onhashchange=render;render()
+</script></html>

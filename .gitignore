@@ -1,0 +1,16 @@
+node_modules/
+profiles/
+reports/
+dist/
+.env*
+*.receipt.json
+*.mkv
+*.webm
+*.mp4
+*.log
+*.local
+**/desk/
+**/archive/
+**/private-plan.json
+**/reviewer.json
+**/participant.json
